@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML Response</title>
+    <link rel="stylesheet" type="text/css" href="StyleSheetDemo.css" />
+    <style type="text/css">
+        section {
+            font-family: 'Bodoni MT';
+            border-bottom: 2px;
+            border-bottom-style: solid;
+            border-bottom-color: darkblue;
+        }
+ 
+        ol {
+            text-indent: 5px;
+            list-style-position: inside;
+        }
+    </style>
+    <meta charset="utf-8" />
+</head>
+<body>
+ 
+    <header>
+        <h1>Response</h1>
+    </header>
+    <nav>
+        <ol>
+                <li><a href="index.html">Home Page</a></li>
+                <li>Navigation Item 2</li>
+             <li>Navigation Item 3</li>        
+        </ol>
+    </nav>
+    <div id="main-content">
+            <aside>
+                <h2 style="font-size: 12px">Money!</h2>
+                <br />
+                <img alt="Picture of a coint" src="images/coin.jpg" height="150" width="200" />
+        </aside>
+        <section>
+            <p>
+                URL: <span id="EntireURL"></span>
+            </p>
+            <p>
+                First Name: <span id="FirstName"></span>
+            </p>
+            <p>
+                Last Name: <span id="LastName"></span>
+            </p>
+               <p>
+                Info: <span id="info"></span>
+            </p>
+        </section>
+    </div>
+    <footer>
+        Footer: <a href="http:\\www.cnm.edu">Central New Mexico Community College</a>
+    </footer>
+    <script>
+        //Place entire url into inner text when page loads.
+        document.getElementById("EntireURL").innerHTML = window.location.href;
+ 
+        //Get first and last name and place it into page
+        document.getElementById("FirstName").innerHTML = getParameterByName("firstname");
+        document.getElementById("LastName").innerHTML = getParameterByName("lastname");
+ 
+        //Obtained from stackoverflow: http://stackoverflow.com/questions/901115/how-can-i-get-query-string-values-in-javascript
+        function getParameterByName(name, url) {
+            if (!url) url = window.location.href;
+            name = name.replace(/[\[\]]/g, "\\$&");
+            var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+                results = regex.exec(url);
+            if (!results) return null;
+            if (!results[2]) return '';
+            return decodeURIComponent(results[2].replace(/\+/g, " "));
+        }
+        //Check if cancel selected.
+        if (getParameterByName("submit") == "cancel") {
+            document.getElementById("info").innerHTML = "Operation Cancelled!";
+            setTimeout(ReturnToHome, 1000);
+        }
+        else {
+            //Place entire url into inner text when page loads.
+            document.getElementById("EntireURL").innerHTML = window.location.href;
+            //Get first and last name and place it into page
+            document.getElementById("FirstName").innerHTML = getParameterByName("firstname");
+            document.getElementById("LastName").innerHTML = getParameterByName("lastname");
+        }
+    </script>
+</body>
+</html>
